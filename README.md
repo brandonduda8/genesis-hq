@@ -1,5 +1,6 @@
 # Genesis HQ
 
+[![Lint](https://github.com/brandonduda8/genesis-hq/actions/workflows/lint.yml/badge.svg?branch=main)](https://github.com/brandonduda8/genesis-hq/actions/workflows/lint.yml)
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
 
 A GitHub Codespaces dev-box definition plus a small set of Bash and Python
@@ -63,7 +64,9 @@ protocol, one dispatcher, one set of laws, on every box. See [DRAGON_OS.md](DRAG
 
 ## Tests
 
-No automated tests or CI yet. All shell scripts pass `bash -n` syntax checks.
+There is no test suite. The `Lint` workflow checks every shell script with
+`bash -n` and ShellCheck (warnings and errors) and the Python runner with Ruff,
+on each push and pull request.
 
 ## License
 
