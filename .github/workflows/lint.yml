@@ -1,0 +1,27 @@
+name: Lint
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  lint:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Bash syntax
+        run: |
+          for f in bin/*.sh dragon/boot.sh dragon/dragon provision/setup.sh; do
+            bash -n "$f" && echo "ok  $f"
+          done
+      - name: ShellCheck (warnings and errors)
+        run: shellcheck -S warning bin/*.sh dragon/boot.sh dragon/dragon provision/setup.sh
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Ruff (pyflakes rules and syntax errors)
+        run: pipx run ruff==0.8.4 check --select F,E9 bin/
